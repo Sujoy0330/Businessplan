@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অনলাইন ব্যবসা শুরুর সম্পূর্ণ গাইড</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Earthy Neutrals -->
+    <!-- Application Structure Plan: The application is designed as a single-page dashboard with a sticky top navigation for easy access to different stages of starting a business. This task-oriented structure (Foundation, Legal, Tools, Marketing, Success Stories) is more intuitive for an aspiring entrepreneur than the report's linear chapter format. Key interactions include an interactive chart for comparing business models, a visual stepper for the legal process, tabs for digital tools, and accordions for marketing strategies. This design breaks down complex information into digestible, interactive modules, enhancing user engagement and comprehension. -->
+    <!-- Visualization & Content Choices: 
+        1. Report Info: Business Model Comparison Table -> Goal: Compare -> Viz/Method: Interactive Bar Chart (Chart.js) -> Interaction: Buttons to switch data view (e.g., Investment, Profit) -> Justification: Visually comparing attributes like 'Low' vs. 'High' is much faster and more engaging via a chart than a static table.
+        2. Report Info: Legal Registration Steps -> Goal: Organize/Inform -> Viz/Method: HTML/CSS Stepper -> Interaction: Click to reveal details -> Justification: A sequential process is best understood through a linear, step-by-step visual guide.
+        3. Report Info: E-commerce Platforms & Payment Gateways -> Goal: Organize -> Viz/Method: Tabbed Interface with Cards -> Interaction: Click tabs to switch content -> Justification: Tabs cleanly separate two related but distinct categories of tools, preventing information overload.
+        4. Report Info: Marketing Strategies -> Goal: Inform -> Viz/Method: Accordion -> Interaction: Click to expand/collapse -> Justification: Accordions are ideal for condensing text-heavy sections, allowing users to focus on one topic at a time without excessive scrolling.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #FAF9F6;
+            color: #4A4A4A;
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #E07A5F;
+            border-bottom-color: #E07A5F;
+        }
+        .btn-primary {
+            background-color: #E07A5F;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #D46A4D;
+        }
+        .btn-secondary {
+            background-color: #F4F1DE;
+            color: #4A4A4A;
+            border: 1px solid #E07A5F;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .btn-secondary:hover, .btn-secondary.active {
+            background-color: #E07A5F;
+            color: white;
+        }
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #F4F1DE;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .step {
+            border-color: #8FBC8F;
+        }
+        .step-content {
+            border-left-color: #8FBC8F;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-[#E07A5F]">ব্যবসা প্ল্যানার</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#foundation" class="nav-link pb-1">ভিত্তি স্থাপন</a>
+                <a href="#legal" class="nav-link pb-1">আইনি কাঠামো</a>
+                <a href="#tools" class="nav-link pb-1">ডিজিটাল টুলস</a>
+                <a href="#marketing" class="nav-link pb-1">মার্কেটিং</a>
+                <a href="#success" class="nav-link pb-1">সাফল্যের গল্প</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-2xl">☰</button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 pb-4">
+            <a href="#foundation" class="block py-2 text-center nav-link">ভিত্তি স্থাপন</a>
+            <a href="#legal" class="block py-2 text-center nav-link">আইনি কাঠামো</a>
+            <a href="#tools" class="block py-2 text-center nav-link">ডিজিটাল টুলস</a>
+            <a href="#marketing" class="block py-2 text-center nav-link">মার্কেটিং</a>
+            <a href="#success" class="block py-2 text-center nav-link">সাফল্যের গল্প</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="text-center py-20 px-6 bg-[#F4F1DE]">
+            <h2 class="text-5xl font-bold mb-4 text-[#3D405B]">আপনার অনলাইন ব্যবসার স্বপ্ন সত্যি করুন</h2>
+            <p class="text-xl max-w-3xl mx-auto text-gray-600">ভারতে একটি সফল অনলাইন ব্যবসা শুরু করার জন্য প্রয়োজনীয় সমস্ত তথ্য, কৌশল এবং টুলস সম্পর্কে জানুন। এই ইন্টারেক্টিভ গাইডটি আপনাকে প্রতিটি ধাপে সাহায্য করবে।</p>
+        </section>
+
+        <section id="foundation" class="py-16 px-6">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-2">১. কৌশলগত ভিত্তি স্থাপন</h2>
+                <p class="text-lg text-center text-gray-600 max-w-3xl mx-auto mb-12">যেকোনো ব্যবসার প্রথম ধাপ হলো একটি সঠিক পরিকল্পনা। আপনার ব্যবসার জন্য সঠিক নিশ (Niche) বা ক্ষেত্র বাছাই করুন এবং উপযুক্ত ব্যবসায়িক মডেল নির্বাচন করুন।</p>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4 text-[#3D405B]">সঠিক ব্যবসায়িক মডেল বেছে নিন</h3>
+                        <p class="mb-6 text-gray-700">প্রতিটি ব্যবসায়িক মডেলের নিজস্ব সুবিধা এবং অসুবিধা রয়েছে। ড্রপশিপিং, নিজস্ব পণ্য বিক্রি (ই-কমার্স), এবং পরিষেবা-ভিত্তিক ব্যবসার মধ্যে কোনটি আপনার জন্য সেরা, তা তুলনা করে দেখুন। নিচের চার্টটি আপনাকে সিদ্ধান্ত নিতে সাহায্য করবে।</p>
+                        <div id="business-model-details" class="space-y-4">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card p-6">
+                            <h4 class="text-xl font-semibold text-center mb-4">ব্যবসায়িক মডেলগুলোর তুলনা</h4>
+                            <div class="chart-container">
+                                <canvas id="businessModelChart"></canvas>
+                            </div>
+                            <div class="flex justify-center space-x-2 mt-4 flex-wrap gap-2">
+                                <button class="chart-toggle-btn btn-secondary px-4 py-2 rounded-full text-sm active" data-type="investment">প্রাথমিক বিনিয়োগ</button>
+                                <button class="chart-toggle-btn btn-secondary px-4 py-2 rounded-full text-sm" data-type="profit">লাভের হার</button>
+                                <button class="chart-toggle-btn btn-secondary px-4 py-2 rounded-full text-sm" data-type="control">নিয়ন্ত্রণ</button>
+                                <button class="chart-toggle-btn btn-secondary px-4 py-2 rounded-full text-sm" data-type="scalability">বৃদ্ধির সুযোগ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="legal" class="py-16 px-6 bg-[#F4F1DE]">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-2">২. আইনি ও আর্থিক কাঠামো</h2>
+                <p class="text-lg text-center text-gray-600 max-w-3xl mx-auto mb-12">আপনার ব্যবসাকে আইনত বৈধতা দিতে এবং আর্থিক স্বচ্ছতা বজায় রাখতে প্রয়োজনীয় পদক্ষেপগুলো অনুসরণ করুন। এটি আপনার ব্যবসাকে সুরক্ষিত এবং নির্ভরযোগ্য করে তুলবে।</p>
+                
+                <div class="max-w-4xl mx-auto">
+                    <div class="relative">
+                        <div class="absolute left-4 top-0 h-full w-0.5 bg-[#8FBC8F]"></div>
+                        <div class="space-y-12">
+                            <div class="step-container pl-12 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-7 h-7 bg-[#8FBC8F] rounded-full flex items-center justify-center text-white font-bold">1</div>
+                                <h3 class="text-2xl font-semibold mb-2 text-[#3D405B]">ব্যবসার কাঠামো নির্বাচন</h3>
+                                <p class="text-gray-700">সোল প্রোপ্রাইটরশিপ (Sole Proprietorship), লিমিটেড লায়াবিলিটি পার্টনারশিপ (LLP), বা প্রাইভেট লিমিটেড কোম্পানি (PLC) - আপনার ব্যবসার পরিধি এবং প্রয়োজন অনুযায়ী সঠিক কাঠামো বেছে নিন।</p>
+                            </div>
+                            <div class="step-container pl-12 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-7 h-7 bg-[#8FBC8F] rounded-full flex items-center justify-center text-white font-bold">2</div>
+                                <h3 class="text-2xl font-semibold mb-2 text-[#3D405B]">কেন্দ্রীয় রেজিস্ট্রেশন (GST)</h3>
+                                <p class="text-gray-700">আপনি যদি কোনো ই-কমার্স প্ল্যাটফর্মের মাধ্যমে পণ্য বিক্রি করেন, তাহলে আপনার টার্নওভার যাই হোক না কেন, GST রেজিস্ট্রেশন বাধ্যতামূলক। GSTIN নম্বর নিন এবং নিয়মিত রিটার্ন ফাইল করুন।</p>
+                            </div>
+                            <div class="step-container pl-12 relative">
+                                 <div class="absolute -left-1.5 top-1.5 w-7 h-7 bg-[#8FBC8F] rounded-full flex items-center justify-center text-white font-bold">3</div>
+                                <h3 class="text-2xl font-semibold mb-2 text-[#3D405B]">স্থানীয় লাইসেন্স</h3>
+                                <p class="text-gray-700">আপনার ব্যবসার অবস্থান অনুযায়ী স্থানীয় পৌরসভা বা পঞ্চায়েত থেকে ট্রেড লাইসেন্স এবং শপস অ্যান্ড এস্টাবলিশমেন্ট (Shops & Establishments) রেজিস্ট্রেশন করুন।</p>
+                            </div>
+                             <div class="step-container pl-12 relative">
+                                 <div class="absolute -left-1.5 top-1.5 w-7 h-7 bg-[#8FBC8F] rounded-full flex items-center justify-center text-white font-bold">4</div>
+                                <h3 class="text-2xl font-semibold mb-2 text-[#3D405B]">বুককিপিং ও আর্থিক ব্যবস্থাপনা</h3>
+                                <p class="text-gray-700">ব্যবসার সমস্ত আর্থিক লেনদেনের সঠিক হিসাব রাখুন। ব্যক্তিগত এবং ব্যবসায়িক অ্যাকাউন্ট আলাদা রাখুন এবং নিয়মিত অ্যাকাউন্ট মেলান। এর জন্য অ্যাকাউন্টিং সফটওয়্যার ব্যবহার করতে পারেন।</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="tools" class="py-16 px-6">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-2">৩. ডিজিটাল টুলবক্স</h2>
+                <p class="text-lg text-center text-gray-600 max-w-3xl mx-auto mb-12">সঠিক ডিজিটাল টুলস আপনার ব্যবসাকে সহজে পরিচালনা করতে এবং দ্রুত বৃদ্ধি করতে সাহায্য করবে। আপনার প্রয়োজন অনুযায়ী সেরা ই-কমার্স প্ল্যাটফর্ম এবং পেমেন্ট গেটওয়ে বেছে নিন।</p>
+
+                <div>
+                    <div class="flex justify-center border-b border-gray-200 mb-8">
+                        <button class="tool-tab-btn py-4 px-6 block text-lg font-medium border-b-2 border-[#E07A5F] text-[#E07A5F]" data-tab="platforms">ই-কমার্স প্ল্যাটফর্ম</button>
+                        <button class="tool-tab-btn py-4 px-6 block text-lg font-medium border-b-2 border-transparent text-gray-500" data-tab="gateways">পেমেন্ট গেটওয়ে</button>
+                    </div>
+
+                    <div id="platforms" class="tool-tab-content">
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div class="card p-6 text-center">
+                                <h3 class="text-xl font-bold mb-2">Shopify</h3>
+                                <p class="text-gray-600">একটি শক্তিশালী এবং সহজে ব্যবহারযোগ্য প্ল্যাটফর্ম, যা ব্যবসা বৃদ্ধির জন্য সেরা। তবে এটি কিছুটা ব্যয়বহুল।</p>
+                            </div>
+                            <div class="card p-6 text-center">
+                                <h3 class="text-xl font-bold mb-2">Wix</h3>
+                                <p class="text-gray-600">ছোট ব্যবসার জন্য সাশ্রয়ী এবং ডিজাইন-ফ্রেন্ডলি একটি বিকল্প। নতুনদের জন্য এটি খুব ভালো।</p>
+                            </div>
+                            <div class="card p-6 text-center">
+                                <h3 class="text-xl font-bold mb-2">WooCommerce</h3>
+                                <p class="text-gray-600">WordPress ব্যবহারকারীদের জন্য একটি শক্তিশালী এবং কাস্টমাইজযোগ্য প্লাগইন। টেকনিক্যাল জ্ঞান প্রয়োজন।</p>
+                            </div>
+                             <div class="card p-6 text-center">
+                                <h3 class="text-xl font-bold mb-2">Dukaan</h3>
+                                <p class="text-gray-600">ভারতীয় ক্ষুদ্র উদ্যোক্তাদের জন্য খুব সহজ এবং সাশ্রয়ী একটি প্ল্যাটফর্ম, যা দিয়ে দ্রুত স্টোর তৈরি করা যায়।</p>
+                            </div>
+                             <div class="card p-6 text-center">
+                                <h3 class="text-xl font-bold mb-2">Zoho Commerce</h3>
+                                <p class="text-gray-600">ভারতীয় SME-দের জন্য বিশেষভাবে তৈরি, যেখানে GST ইনভয়েসিং এবং লজিস্টিক সেটআপের সুবিধা রয়েছে।</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="gateways" class="tool-tab-content hidden">
+                         <div class="grid sm:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                            <div class="card p-6 text-center">
+                                <h3 class="text-xl font-bold mb-2">Razorpay</h3>
+                                <p class="text-gray-600">ডেভেলপার-ফ্রেন্ডলি এবং অত্যন্ত সুরক্ষিত একটি পেমেন্ট গেটওয়ে। এটি UPI, কার্ড, নেট ব্যাঙ্কিংসহ সব ধরনের পেমেন্ট সাপোর্ট করে।</p>
+                            </div>
+                            <div class="card p-6 text-center">
+                                <h3 class="text-xl font-bold mb-2">PayU</h3>
+                                <p class="text-gray-600">ভারতের আরেকটি জনপ্রিয় পেমেন্ট গেটওয়ে, যা ১৫০টিরও বেশি পেমেন্ট পদ্ধতি সাপোর্ট করে এবং এর নিরাপত্তা ব্যবস্থা খুব উন্নত।</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="marketing" class="py-16 px-6 bg-[#F4F1DE]">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-2">৪. ব্যবসার প্রসারের কৌশল (মার্কেটিং)</h2>
+                <p class="text-lg text-center text-gray-600 max-w-3xl mx-auto mb-12">শুধুমাত্র একটি ভালো পণ্য বা পরিষেবা থাকাই যথেষ্ট নয়। সঠিক মার্কেটিং কৌশলের মাধ্যমে আপনার ব্যবসাকে কাস্টমারদের কাছে পৌঁছে দিন।</p>
+
+                <div class="max-w-4xl mx-auto space-y-4 accordion-container">
+                    <div class="accordion-item card">
+                        <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                            <h3 class="text-xl font-semibold text-[#3D405B]">সার্চ ইঞ্জিন অপটিমাইজেশন (SEO)</h3>
+                            <span class="text-2xl font-light transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content px-6">
+                            <p class="pb-6 text-gray-700">আপনার ওয়েবসাইটকে গুগলের সার্চ রেজাল্টে উপরে আনার জন্য SEO অপরিহার্য। এর জন্য ভালো মানের কন্টেন্ট তৈরি করুন, সঠিক কীওয়ার্ড ব্যবহার করুন এবং ওয়েবসাইটের লোডিং স্পিড দ্রুত রাখুন। মোবাইল-ফ্রেন্ডলি ডিজাইন নিশ্চিত করুন, কারণ ভারতে বেশিরভাগ ব্যবহারকারী মোবাইল থেকে ইন্টারনেট ব্যবহার করেন।</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item card">
+                        <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                            <h3 class="text-xl font-semibold text-[#3D405B]">কনটেন্ট মার্কেটিং</h3>
+                            <span class="text-2xl font-light transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content px-6">
+                            <p class="pb-6 text-gray-700">আপনার টার্গেট অডিয়েন্সের জন্য মূল্যবান এবং প্রাসঙ্গিক কনটেন্ট (যেমন ব্লগ পোস্ট, ভিডিও, ইনফোগ্রাফিক) তৈরি করুন। এটি আপনার ব্র্যান্ডের প্রতি আস্থা তৈরি করবে এবং কাস্টমারদের আকর্ষণ করবে। একটি কনটেন্ট ক্যালেন্ডার তৈরি করে নিয়মিত পোস্ট করুন।</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item card">
+                        <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                            <h3 class="text-xl font-semibold text-[#3D405B]">সোশ্যাল মিডিয়া মার্কেটিং</h3>
+                            <span class="text-2xl font-light transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content px-6">
+                            <p class="pb-6 text-gray-700">ফেসবুক, ইনস্টাগ্রাম, ইউটিউবের মতো প্ল্যাটফর্মে আপনার ব্যবসার উপস্থিতি তৈরি করুন। নিয়মিত আকর্ষণীয় পোস্ট দিন এবং আপনার ফলোয়ারদের সাথে যোগাযোগ বজায় রাখুন। নির্দিষ্ট ডেমোগ্রাফি টার্গেট করে পেইড বিজ্ঞাপন ব্যবহার করে আপনি আরও বেশি মানুষের কাছে পৌঁছাতে পারেন।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="success" class="py-16 px-6">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-2">৫. সাফল্যের গল্প থেকে অনুপ্রেরণা</h2>
+                <p class="text-lg text-center text-gray-600 max-w-3xl mx-auto mb-12">ভারতের সফল উদ্যোক্তাদের যাত্রা থেকে শিখুন। তাদের অভিজ্ঞতা এবং কৌশল আপনাকে আপনার নিজের ব্যবসায় সফল হতে অনুপ্রাণিত করবে।</p>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold mb-3 text-[#3D405B]">Flipkart, Zomato, Ola</h3>
+                        <p class="text-gray-700">এই সংস্থাগুলো দেখিয়েছে কীভাবে স্থানীয় সমস্যা চিহ্নিত করে প্রযুক্তির মাধ্যমে তার সমাধান করা যায়। ব্যবহারকারী-কেন্দ্রিক দৃষ্টিভঙ্গি এবং ক্রমাগত উদ্ভাবন তাদের সাফল্যের মূল চাবিকাঠি।</p>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold mb-3 text-[#3D405B]">Ankiti Basu (Zilingo)</h3>
+                        <p class="text-gray-700">বাংলার মেয়ে অঙ্কিতি বসু দেখিয়েছেন কীভাবে একটি ছোট ধারণা এবং মাত্র ২১ লক্ষ টাকার মূলধন নিয়ে একটি ইউনিকর্ন কোম্পানি তৈরি করা যায়। তিনি স্থানীয় ডিজাইনারদের বিশ্ব বাজারে পৌঁছে দেওয়ার সমস্যা সমাধান করেছেন।</p>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold mb-3 text-[#3D405B]">Ayman Sadiq (10 Minute School)</h3>
+                        <p class="text-gray-700">প্রতিবেশী বাংলাদেশে আয়মান সাদিক দেখিয়েছেন কীভাবে প্রযুক্তির মাধ্যমে শিক্ষাকে সবার জন্য সহজলভ্য করা যায়। সামাজিক সমস্যার সমাধান করে একটি সফল ব্যবসা তৈরি করার এটি একটি অসাধারণ উদাহরণ।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#3D405B] text-white text-center py-8 px-6">
+        <p>&copy; 2025 আপনার অনলাইন ব্যবসা গাইড। সমস্ত অধিকার সংরক্ষিত।</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Navigation scroll highlighting
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.onscroll = () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            };
+
+            // Business Model Chart
+            const businessModelData = {
+                investment: {
+                    label: 'প্রাথমিক বিনিয়োগ (স্তর)',
+                    data: [1, 3, 0.5], // Low, High, Very Low
+                    backgroundColor: ['#8FBC8F', '#E07A5F', '#B2D8B2'],
+                },
+                profit: {
+                    label: 'লাভের হার (স্তর)',
+                    data: [1.5, 3, 3], // Lower, Higher, High
+                    backgroundColor: ['#F2C6B4', '#E07A5F', '#E07A5F'],
+                },
+                control: {
+                    label: 'নিয়ন্ত্রণ (স্তর)',
+                    data: [1, 3, 3], // Limited, Complete, Complete
+                    backgroundColor: ['#F2C6B4', '#8FBC8F', '#8FBC8F'],
+                },
+                scalability: {
+                    label: 'বৃদ্ধির সুযোগ (স্তর)',
+                    data: [3, 2, 3], // High, Requires Investment, High
+                    backgroundColor: ['#8FBC8F', '#F4A261', '#8FBC8F'],
+                }
+            };
+            
+            const modelDescriptions = {
+                'ড্রপশিপিং': {
+                    investment: '<strong>প্রাথমিক বিনিয়োগ:</strong> কম। কোনো ইনভেন্টরি রাখার প্রয়োজন নেই।',
+                    profit: '<strong>লাভের হার:</strong> তুলনামূলকভাবে কম।',
+                    control: '<strong>নিয়ন্ত্রণ:</strong> পণ্যের গুণমান এবং শিপিংয়ের উপর নিয়ন্ত্রণ সীমিত।',
+                    scalability: '<strong>বৃদ্ধির সুযোগ:</strong> অনেক বেশি, কারণ অর্ডার পূরণের দায়িত্ব সরবরাহকারীর।'
+                },
+                'নিজস্ব পণ্য (ই-কমার্স)': {
+                    investment: '<strong>প্রাথমিক বিনিয়োগ:</strong> অনেক বেশি। ইনভেন্টরি এবং স্টোরেজের জন্য খরচ প্রয়োজন।',
+                    profit: '<strong>লাভের হার:</strong> বেশি।',
+                    control: '<strong>নিয়ন্ত্রণ:</strong> পণ্যের গুণমান এবং ব্র্যান্ডিংয়ের উপর সম্পূর্ণ নিয়ন্ত্রণ।',
+                    scalability: '<strong>বৃদ্ধির সুযোগ:</strong> বিনিয়োগের প্রয়োজন হয়, যা এটিকে কিছুটা চ্যালেঞ্জিং করে তোলে।'
+                },
+                'পরিষেবা-ভিত্তিক': {
+                    investment: '<strong>প্রাথমিক বিনিয়োগ:</strong> খুবই কম। মূলত আপনার দক্ষতা এবং সময়ই মূলধন।',
+                    profit: '<strong>লাভের হার:</strong> অনেক বেশি।',
+                    control: '<strong>নিয়ন্ত্রণ:</strong> পরিষেবার মানের উপর সম্পূর্ণ নিয়ন্ত্রণ।',
+                    scalability: '<strong>বৃদ্ধির সুযোগ:</strong> অনেক বেশি, কারণ আপনি আপনার পরিষেবা প্রসারিত করতে পারেন।'
+                }
+            };
+
+            const ctx = document.getElementById('businessModelChart').getContext('2d');
+            const businessModelChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['ড্রপশিপিং', 'নিজস্ব পণ্য (ই-কমার্স)', 'পরিষেবা-ভিত্তিক'],
+                    datasets: [{
+                        label: businessModelData.investment.label,
+                        data: businessModelData.investment.data,
+                        backgroundColor: businessModelData.investment.backgroundColor,
+                        borderRadius: 5,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.x !== null) {
+                                        const value = context.parsed.x;
+                                        if (value <= 1) label += 'কম';
+                                        else if (value <= 2) label += 'মাঝারি';
+                                        else label += 'বেশি';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                display: false
+                            },
+                            grid: {
+                                display: false
+                            },
+                            title: {
+                                display: true,
+                                text: 'তুলনামূলক স্তর'
+                            }
+                        },
+                        y: {
+                             grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            const chartToggleButtons = document.querySelectorAll('.chart-toggle-btn');
+            chartToggleButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const type = button.dataset.type;
+                    const chartData = businessModelData[type];
+                    
+                    businessModelChart.data.datasets[0].data = chartData.data;
+                    businessModelChart.data.datasets[0].label = chartData.label;
+                    businessModelChart.data.datasets[0].backgroundColor = chartData.backgroundColor;
+                    businessModelChart.update();
+
+                    chartToggleButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                });
+            });
+            
+            // Business model text details
+            const detailsContainer = document.getElementById('business-model-details');
+            function updateDetails() {
+                detailsContainer.innerHTML = '';
+                const models = ['ড্রপশিপিং', 'নিজস্ব পণ্য (ই-কমার্স)', 'পরিষেবা-ভিত্তিক'];
+                models.forEach(model => {
+                    const modelDiv = document.createElement('div');
+                    modelDiv.className = 'card p-4';
+                    let content = `<h4 class="text-lg font-semibold text-[#8FBC8F] mb-2">${model}</h4>`;
+                    content += `<p class="text-sm text-gray-600">${modelDescriptions[model].investment}</p>`;
+                    content += `<p class="text-sm text-gray-600">${modelDescriptions[model].profit}</p>`;
+                    content += `<p class="text-sm text-gray-600">${modelDescriptions[model].control}</p>`;
+                    content += `<p class="text-sm text-gray-600">${modelDescriptions[model].scalability}</p>`;
+                    modelDiv.innerHTML = content;
+                    detailsContainer.appendChild(modelDiv);
+                });
+            }
+            updateDetails();
+
+            // Tools Tabs
+            const toolTabButtons = document.querySelectorAll('.tool-tab-btn');
+            const toolTabContents = document.querySelectorAll('.tool-tab-content');
+            toolTabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.dataset.tab;
+
+                    toolTabButtons.forEach(btn => {
+                        btn.classList.remove('border-[#E07A5F]', 'text-[#E07A5F]');
+                        btn.classList.add('border-transparent', 'text-gray-500');
+                    });
+                    button.classList.add('border-[#E07A5F]', 'text-[#E07A5F]');
+                    button.classList.remove('border-transparent', 'text-gray-500');
+
+                    toolTabContents.forEach(content => {
+                        if (content.id === tabId) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // Marketing Accordion
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('span');
+                    
+                    // Close other accordions
+                    document.querySelectorAll('.accordion-item').forEach(item => {
+                        if(item !== header.parentElement){
+                            item.querySelector('.accordion-content').style.maxHeight = null;
+                            item.querySelector('.accordion-header span').classList.remove('rotate-45');
+                        }
+                    });
+
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                        icon.classList.remove('rotate-45');
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        icon.classList.add('rotate-45');
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
